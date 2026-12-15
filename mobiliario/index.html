@@ -20,7 +20,7 @@ header{max-width:1280px;margin:0 auto;padding:28px 20px 0;display:flex;justify-c
 .hero h1{font-size:clamp(40px,6.5vw,72px)}
 .hero .kick{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:0 0 10px}
 .hero p{color:#6b5f5b;margin:14px 0 0;max-width:560px}
-.hero img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.hf{margin:0;position:relative}.hf::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(30,22,20,.10),rgba(30,22,20,.42))}.hf>img:first-child{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}.hf .hl{position:absolute;z-index:1;left:50%;top:50%;transform:translate(-50%,-50%);width:min(46%,260px);height:auto;filter:drop-shadow(0 2px 10px rgba(0,0,0,.35))}
 .bar{position:sticky;top:0;z-index:2;background:var(--bg);max-width:1280px;margin:0 auto;padding:12px 20px 8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--br)}
 .bar button{font:400 15px Jost,sans-serif;background:none;border:1px solid transparent;color:var(--br);padding:10px 16px;border-radius:999px;cursor:pointer;min-height:44px}
 .bar button[aria-pressed=true]{background:var(--br);color:#fff}
@@ -66,7 +66,7 @@ footer a{color:#fff}
 <section class="hero">
 <div><p class="kick">Marcucci Atelier</p><h1>Mobiliario</h1>
 <p>Las piezas que diseñamos para nuestros mejores proyectos, ahora para tu casa. Poltronas, sillas y mesas de comedor, mesas de centro, espejos y materas, hechas a la medida por talleres de Santander, con las telas, maderas y acabados que elijas.</p></div>
-<img src="img/mesa-comedor-1.jpg" alt="Comedor redondo con sillas tapizadas del proyecto Palmar del Lago">
+<figure class="hf"><img src="img/mesa-comedor-1.jpg" alt="Comedor redondo con sillas tapizadas del proyecto Palmar del Lago"><img class="hl" src="img/logo-marcucci-atelier-blanco.png" alt="Marcucci Atelier"></figure>
 </section>
 
 <div class="bar" role="group" aria-label="Filtrar por tipo de mueble" id="bar"></div>
