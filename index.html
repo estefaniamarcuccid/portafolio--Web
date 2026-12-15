@@ -77,11 +77,23 @@ footer a{color:#fff}
 .ct li{border-top:1px solid rgba(255,255,255,.4);padding-top:12px}.ct li b{display:block;font-weight:400;font-size:14px;opacity:.8}.ct a{color:#fff;font-size:19px;text-decoration:none}
 @media(max-width:760px){.home{grid-template-columns:1fr}.home .im{min-height:46vh;order:-1}}
 @media(prefers-reduced-motion:reduce){.ph img{transition:none}}
+
+.home{position:relative;display:grid;place-items:center;min-height:100svh;overflow:hidden;background:#b7ada1;grid-template-columns:1fr}
+.home .bg{position:absolute;inset:-8% 0;background:center/cover no-repeat url(img/montecarlo-302-2.jpg);will-change:transform;animation:kz 2.4s cubic-bezier(.2,.7,.2,1) both}
+.home::after{content:"";position:absolute;inset:0;background:rgba(150,136,122,.42)}
+.home .lg{position:relative;z-index:1;text-align:center;color:#fff;padding:20px}
+.home .lg small{color:#fff;display:block;font-size:13px;letter-spacing:.45em;text-transform:uppercase;font-weight:600;margin-bottom:18px;animation:up 1s .3s cubic-bezier(.2,.7,.2,1) both}
+.home .lg img{width:min(78vw,520px);height:auto;display:block;margin:0 auto;animation:up 1.2s .5s cubic-bezier(.2,.7,.2,1) both;filter:drop-shadow(0 2px 14px rgba(0,0,0,.12))}
+.home .down{position:absolute;z-index:1;bottom:22px;left:50%;transform:translateX(-50%);color:#fff;font-size:34px;text-decoration:none;animation:bob 2s infinite}
+@keyframes bob{50%{transform:translate(-50%,8px)}}
+.about{text-align:center;max-width:820px}.about small{color:var(--br);letter-spacing:.3em;text-transform:uppercase;font-size:13px}.about p{font-size:clamp(18px,2.2vw,22px);color:#5d514d;margin:14px auto 0}.about .go{justify-content:center}
+@media(prefers-reduced-motion:reduce){.home .bg,.home .lg *,.home .down{animation:none}}
 </style></head><body>
 <header><a class="logo" href="#inicio">Estefania Marcucci · Arquitectura</a>
 <nav class="nav"><a href="#inicio">Inicio</a><a href="#proyectos">Proyectos</a><a href="#servicios">Servicios</a><a href="#contacto">Contacto</a></nav></header>
 <main id="list">
-<section class="home" id="inicio"><div class="tx"><small>Bienvenidos a</small><h1>Estefania Marcucci Arquitectura</h1><p>Somos un estudio de arquitectura, diseño y construcción enfocados en cumplir de manera fundamental las necesidades del hábitat humano generando así: soluciones de vivienda, espacios óptimos y agradables, comprometidos con el medio ambiente.</p><div class="go"><a class="cta" href="#proyectos">Ver proyectos</a><a class="ghost" href="#contacto">Contáctanos</a></div></div><div class="im" role="img" aria-label="Sala del proyecto Montecarlo 302"><i></i></div></section>
+<section class="home" id="inicio" aria-label="Inicio"><i class="bg" role="img" aria-label="Sala del proyecto Montecarlo 302"></i><div class="lg"><small>Bienvenidos a</small><img src="img/logo-em-blanco.png" alt="Estefania Marcucci Arquitectura" width="826" height="426"></div><a class="down" href="#nosotros" aria-label="Bajar">⌄</a></section>
+<section class="sec about" id="nosotros"><small>Nosotros</small><p>Somos un estudio de arquitectura, diseño y construcción enfocados en cumplir de manera fundamental las necesidades del hábitat humano generando así: soluciones de vivienda, espacios óptimos y agradables, comprometidos con el medio ambiente.</p><div class="go"><a class="cta" href="#proyectos">Ver proyectos</a><a class="ghost" href="#contacto">Contáctanos</a></div></section>
 <section class="hero" id="proyectos"><h1>Proyectos</h1><p>Residencial, salud y comercial. Haz clic en cualquier proyecto para ver sus imágenes. Las obras terminadas muestran fotos reales; los demás proyectos muestran los renders de su portafolio.</p></section>
 <div class="bar" id="bar"></div>
 <div class="grid" id="grid"></div>
@@ -129,8 +141,8 @@ lb.addEventListener('click',e=>{if(e.target.classList.contains('p'))show(idx-1);
 addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')lb.classList.remove('on');if(e.key==='ArrowLeft')show(idx-1);if(e.key==='ArrowRight')show(idx+1)});
 const io='IntersectionObserver'in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'}):null;
 function rv(els){els.forEach((el,i)=>{if(!io){return}el.classList.add('rv');el.style.transitionDelay=(i%4)*90+'ms';io.observe(el)})}
-rv(document.querySelectorAll('.hero h1,.hero p,.sec>h2,.srv article,.ct>*'));
-const hi=document.querySelector('.home .im i');if(hi&&!matchMedia('(prefers-reduced-motion: reduce)').matches){let t=0;addEventListener('scroll',()=>{if(t)return;t=requestAnimationFrame(()=>{t=0;const y=scrollY;if(y<innerHeight*1.2)hi.style.transform=`translateY(${y*.18}px) scale(1.04)`})},{passive:true})}
+rv(document.querySelectorAll('.about>*,.hero h1,.hero p,.sec>h2,.srv article,.ct>*'));
+const hi=document.querySelector('.home .bg');if(hi&&!matchMedia('(prefers-reduced-motion: reduce)').matches){let t=0;addEventListener('scroll',()=>{if(t)return;t=requestAnimationFrame(()=>{t=0;const y=scrollY;if(y<innerHeight*1.2)hi.style.transform=`translateY(${y*.18}px) scale(1.04)`})},{passive:true})}
 addEventListener('hashchange',route);draw();route();
 }
 </script></body></html>
