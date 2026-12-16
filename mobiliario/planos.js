@@ -183,3 +183,32 @@
 
   window.Planos = { dibujar: m => T[m.t](m), medidas };
 })();
+
+/* Lámina con vistas fotorrealistas (frontal, lateral, posterior, perspectiva) y cotas.
+   v = {img, w, h, b:[[x0,y0,x1,y1] × 4]} en píxeles de la imagen. */
+(function () {
+  const R = n => Math.round(n);
+  const L = ['Frontal', 'Lateral', 'Posterior', 'Perspectiva'];
+  function cotaH(x1, x2, y, t) {
+    return `<g class="ct"><path d="M${R(x1)} ${R(y)}H${R(x2)}M${R(x1)} ${R(y - 9)}V${R(y + 9)}M${R(x2)} ${R(y - 9)}V${R(y + 9)}"/><text x="${R((x1 + x2) / 2)}" y="${R(y + 34)}" text-anchor="middle">${t}</text></g>`;
+  }
+  function cotaV(y1, y2, x, t, side) {
+    const tx = side < 0 ? x - 16 : x + 16, cy = (y1 + y2) / 2;
+    return `<g class="ct"><path d="M${R(x)} ${R(y1)}V${R(y2)}M${R(x - 9)} ${R(y1)}H${R(x + 9)}M${R(x - 9)} ${R(y2)}H${R(x + 9)}"/><text x="${R(tx)}" y="${R(cy)}" text-anchor="middle" transform="rotate(-90 ${R(tx)} ${R(cy)})" dy="${side < 0 ? 0 : 22}">${t}</text></g>`;
+  }
+  window.Planos.lamina = function (v, m) {
+    const [f, l, p] = v.b, g = 26;
+    const floor = b => b[3], top = b => b[1];
+    const seatY = b => floor(b) - (m.s / m.h) * (floor(b) - top(b));
+    let s = '';
+    // Frontal: ancho, alto total y alto de asiento
+    s += cotaH(f[0], f[2], floor(f) + g, `${m.w} cm`) + cotaV(top(f), floor(f), f[0] - g, `${m.h} cm`, -1);
+    // Lateral: fondo y alto de asiento
+    s += cotaH(l[0], l[2], floor(l) + g, `${m.d} cm`);
+    if (m.s) s += cotaV(seatY(l), floor(l), l[0] - 12, `${m.s} cm`, -1);
+    // Posterior: ancho
+    s += cotaH(p[0], p[2], floor(p) + g, `${m.w} cm`);
+    s += v.b.map((b, i) => `<text class="vl" x="${R((b[0] + b[2]) / 2)}" y="${R(Math.min(...v.b.map(q => q[1])) - 40)}" text-anchor="middle">${L[i]}</text>`).join('');
+    return `<figure class="lam"><img src="img/${v.img}" alt="Vistas frontal, lateral, posterior y en perspectiva" width="${v.w}" height="${v.h}"><svg viewBox="0 0 ${v.w} ${v.h}" aria-hidden="true">${s}</svg><figcaption>Vistas ilustrativas generadas a partir de la pieza del proyecto. Medidas en centímetros.</figcaption></figure>`;
+  };
+})();

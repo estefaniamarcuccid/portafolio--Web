@@ -78,6 +78,15 @@ button.q{background:none;font:400 15px Jost,sans-serif;cursor:pointer}
 .dims b{display:block;font-weight:500;color:var(--br);font-size:13px}
 #pl .nota{font-size:13px;color:var(--mute);margin:16px 0 0}
 @media (max-width:760px){.views{grid-template-columns:1fr}.pv svg{height:220px}#pl .in{padding:18px}}
+.views.lv{display:block}
+.lam{margin:0;position:relative;background:#fff}.lam img{background:#fff}
+.lam img{width:100%;height:auto;display:block}
+.lam svg{position:absolute;left:0;top:0;width:100%;height:auto;aspect-ratio:2120/720}
+.lam .ct{color:#8a7a74}.lam .ct path{stroke:currentColor;stroke-width:2;fill:none}
+.lam text{font:400 26px Jost,sans-serif;fill:#5b4b47;stroke:none}
+.lam .vl{font-size:24px;letter-spacing:.14em;text-transform:uppercase;fill:#9a8a84}
+.lam figcaption{font-size:12.5px;color:var(--mute);padding:4px 12px 10px}
+@media (max-width:760px){.lam{overflow-x:auto}.lam img,.lam svg{width:760px;max-width:none}.lam svg{width:760px}}
 </style></head>
 <body>
 <header><a class="logo" href="./">Marcucci Atelier<small>Mobiliario de autor · aliado de Estefania Marcucci Arquitectura</small></a>
@@ -121,7 +130,7 @@ const I=[
 {c:"poltronas",n:"Poltrona Montecarlo",d:"Silueta redonda tipo barril en tela marfil.",p:"Montecarlo (Silvia y Jack)",f:"poltrona-4",m:{t:'poltrona',w:76,d:76,h:74,s:44,ha:66,r:1}},
 {c:"poltronas",n:"Poltrona Ruitoque",d:"Formas curvas y tapizado blanco de textura suave.",p:"Terraza Ruitoque Gold",f:"poltrona-5",m:{t:'poltrona',w:90,d:88,h:78,s:42,ha:62}},
 {c:"poltronas",n:"Poltrona Santo Ángel",d:"Respaldo abrazado en tela beige y patas metálicas negras.",p:"Apto Santo Ángel",f:"poltrona-6",m:{t:'poltrona',w:70,d:72,h:78,s:45,ha:64}},
-{c:"sillas",n:"Silla Santo Ángel",d:"Tapizado en tela texturizada con brazos y patas negras.",p:"Apto Santo Ángel",f:"silla-1",m:{t:'silla',w:58,d:58,h:82,s:47,a:1}},
+{c:"sillas",n:"Silla Santo Ángel",d:"Tapizado en tela texturizada con brazos y patas negras.",p:"Apto Santo Ángel",f:"silla-1",m:{t:'silla',w:58,d:58,h:82,s:47,a:1},v:{img:"vistas/silla-1.jpg",w:2120,h:720,b:[[138,85,550,630],[631,88,1016,630],[1065,92,1461,636],[1525,85,1989,650]]}},
 {c:"sillas",n:"Silla Montecarlo",d:"Respaldo curvo tapizado con patas negras.",p:"Montecarlo 302",f:"silla-2",m:{t:'silla',w:56,d:58,h:80,s:47,a:1}},
 {c:"sillas",n:"Silla Buganvilla",d:"Marco en madera natural con asiento y respaldo tapizados.",p:"Buganvilla",f:"silla-3",m:{t:'silla',w:52,d:55,h:80,s:47}},
 {c:"sillas",n:"Silla Palmar",d:"Concha tapizada en tono arena con patas finas.",p:"Palmar del Lago",f:"silla-4",m:{t:'silla',w:56,d:58,h:80,s:47,a:1}},
@@ -173,7 +182,7 @@ document.addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;i
 const pl=document.getElementById('pl');let plFrom=null;
 function openPl(f,from){const x=I.find(y=>y.f===f);if(!x)return;plFrom=from||null;
   document.getElementById('plt').textContent=x.n;document.getElementById('pls').textContent=x.d+' Visto en: '+x.p+'.';
-  document.getElementById('plv').innerHTML=Planos.dibujar(x.m).join('');
+  document.getElementById('plv').innerHTML=x.v?Planos.lamina(x.v,x.m):Planos.dibujar(x.m).join('');document.getElementById('plv').className=x.v?'views lv':'views';
   document.getElementById('pld').innerHTML=Planos.medidas(x.m).map(([k,v])=>`<li><b>${k}</b>${v}</li>`).join('');
   document.getElementById('plq').href=WA+encodeURIComponent('Hola, quiero cotizar la pieza "'+x.n+'" de Marcucci Atelier');
   history.replaceState(null,'','#m-'+x.f);if(!pl.open)pl.showModal();}
