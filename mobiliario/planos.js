@@ -170,7 +170,7 @@
   // Tabla de medidas resumida para el panel.
   function medidas(m) {
     const L = [];
-    if (m.t === 'nido') { L.push(['Mesa alta', `Ø ${m.a[0]} × ${m.a[1]} cm de alto`], ['Mesa baja', `Ø ${m.b[0]} × ${m.b[1]} cm de alto`]); return L; }
+    if (m.t === 'nido') { const [hi, lo] = m.a[1] >= m.b[1] ? [m.a, m.b] : [m.b, m.a]; L.push(['Mesa alta', `Ø ${hi[0]} × ${hi[1]} cm de alto`], ['Mesa baja', `Ø ${lo[0]} × ${lo[1]} cm de alto`]); return L; }
     if (m.t === 'matera') { L.push(['Diámetro', `${m.w} cm`], ['Alto', `${m.h} cm`], ['Diámetro de la base', `${m.bd} cm`]); return L; }
     if (m.t === 'espejo') { L.push(m.f === 'r' && m.w === m.h ? ['Diámetro', `${m.w} cm`] : ['Ancho × alto', `${m.w} × ${m.h} cm`], ['Espesor', `${m.e || 3} cm`]); return L; }
     if (m.t === 'mesa' && m.f === 'r' && m.w === m.d) L.push(['Diámetro', `${m.w} cm`]);
@@ -188,7 +188,6 @@
    v = {img, w, h, b:[[x0,y0,x1,y1] × 4]} en píxeles de la imagen. */
 (function () {
   const R = n => Math.round(n);
-  const L = ['Frontal', 'Lateral', 'Posterior', 'Perspectiva'];
   function cotaH(x1, x2, y, t) {
     return `<g class="ct"><path d="M${R(x1)} ${R(y)}H${R(x2)}M${R(x1)} ${R(y - 9)}V${R(y + 9)}M${R(x2)} ${R(y - 9)}V${R(y + 9)}"/><text x="${R((x1 + x2) / 2)}" y="${R(y + 34)}" text-anchor="middle">${t}</text></g>`;
   }
@@ -196,19 +195,49 @@
     const tx = side < 0 ? x - 16 : x + 16, cy = (y1 + y2) / 2;
     return `<g class="ct"><path d="M${R(x)} ${R(y1)}V${R(y2)}M${R(x - 9)} ${R(y1)}H${R(x + 9)}M${R(x - 9)} ${R(y2)}H${R(x + 9)}"/><text x="${R(tx)}" y="${R(cy)}" text-anchor="middle" transform="rotate(-90 ${R(tx)} ${R(cy)})" dy="${side < 0 ? 0 : 22}">${t}</text></g>`;
   }
+  const LBL = {
+    silla: ['Frontal', 'Lateral', 'Posterior', 'Perspectiva'],
+    poltrona: ['Frontal', 'Lateral', 'Posterior', 'Perspectiva'],
+    mesa: ['Frontal', 'Lateral', 'Planta', 'Perspectiva'],
+    nido: ['Frontal', 'Lateral', 'Planta', 'Perspectiva'],
+    espejo: ['Frontal', 'Lateral', 'Perspectiva'],
+    matera: ['Frontal', 'Planta', 'Perspectiva']
+  };
   window.Planos.lamina = function (v, m) {
-    const [f, l, p] = v.b, g = 26;
+    const B = v.b, g = 26, f = B[0];
     const floor = b => b[3], top = b => b[1];
-    const seatY = b => floor(b) - (m.s / m.h) * (floor(b) - top(b));
+    const lbl = LBL[m.t] || LBL.silla;
     let s = '';
-    // Frontal: ancho, alto total y alto de asiento
-    s += cotaH(f[0], f[2], floor(f) + g, `${m.w} cm`) + cotaV(top(f), floor(f), f[0] - g, `${m.h} cm`, -1);
-    // Lateral: fondo y alto de asiento
-    s += cotaH(l[0], l[2], floor(l) + g, `${m.d} cm`);
-    if (m.s) s += cotaV(seatY(l), floor(l), l[0] - 12, `${m.s} cm`, -1);
-    // Posterior: ancho
-    s += cotaH(p[0], p[2], floor(p) + g, `${m.w} cm`);
-    s += v.b.map((b, i) => `<text class="vl" x="${R((b[0] + b[2]) / 2)}" y="${R(Math.min(...v.b.map(q => q[1])) - 40)}" text-anchor="middle">${L[i]}</text>`).join('');
-    return `<figure class="lam"><img src="img/${v.img}" alt="Vistas frontal, lateral, posterior y en perspectiva" width="${v.w}" height="${v.h}"><svg viewBox="0 0 ${v.w} ${v.h}" aria-hidden="true">${s}</svg><figcaption>Vistas ilustrativas generadas a partir de la pieza del proyecto. Medidas en centímetros.</figcaption></figure>`;
+    if (m.t === 'silla' || m.t === 'poltrona') {
+      const [, l, p] = B;
+      const seatY = b => floor(b) - (m.s / m.h) * (floor(b) - top(b));
+      s += cotaH(f[0], f[2], floor(f) + g, `${m.w} cm`) + cotaV(top(f), floor(f), f[0] - g, `${m.h} cm`, -1);
+      s += cotaH(l[0], l[2], floor(l) + g, `${m.d} cm`);
+      if (m.s) s += cotaV(seatY(l), floor(l), l[0] - 12, `${m.s} cm`, -1);
+      s += cotaH(p[0], p[2], floor(p) + g, `${m.w} cm`);
+    } else if (m.t === 'mesa') {
+      const [, l, pl] = B;
+      const ok = m.f === 'r' && m.w === m.d;
+      s += cotaH(f[0], f[2], floor(f) + g, ok ? `Ø ${m.w} cm` : `${m.w} cm`) + cotaV(top(f), floor(f), f[0] - g, `${m.h} cm`, -1);
+      s += cotaH(l[0], l[2], floor(l) + g, `${m.d} cm`);
+      s += cotaH(pl[0], pl[2], floor(pl) + g, ok ? `Ø ${m.w} cm` : `${m.w} cm`);
+    } else if (m.t === 'nido') {
+      const H = Math.max(m.a[1], m.b[1]);
+      s += cotaH(f[0], f[2], floor(f) + g, `Ø ${m.a[0]} + Ø ${m.b[0]} cm`) + cotaV(top(f), floor(f), f[0] - g, `${H} cm`, -1);
+    } else if (m.t === 'espejo') {
+      const l = B[1];
+      const ok = m.f === 'r' && m.w === m.h;
+      s += cotaH(f[0], f[2], floor(f) + g, ok ? `Ø ${m.w} cm` : `${m.w} cm`);
+      if (!ok) s += cotaV(top(f), floor(f), f[0] - g, `${m.h} cm`, -1);
+      s += cotaH(l[0], l[2], floor(l) + g, `${m.e || 3} cm`);
+    } else if (m.t === 'matera') {
+      const pl = B[1];
+      s += cotaH(f[0], f[2], floor(f) + g, `${m.w} cm`) + cotaV(top(f), floor(f), f[0] - g, `${m.h} cm`, -1);
+      s += cotaH(pl[0], pl[2], floor(pl) + g, `Ø ${m.w} cm`);
+    }
+    const ly = R(Math.min(...B.map(q => q[1])) - 40);
+    s += B.map((b, i) => `<text class="vl" x="${R((b[0] + b[2]) / 2)}" y="${ly}" text-anchor="middle">${lbl[i] || ''}</text>`).join('');
+    const alt = 'Vistas ' + lbl.map(x => x.toLowerCase()).join(', ');
+    return `<figure class="lam"><img src="img/${v.img}" alt="${alt}" width="${v.w}" height="${v.h}" loading="lazy"><svg viewBox="0 0 ${v.w} ${v.h}" style="aspect-ratio:${v.w}/${v.h}" aria-hidden="true">${s}</svg><figcaption>Vistas ilustrativas generadas a partir de la pieza del proyecto. Medidas en centímetros.</figcaption></figure>`;
   };
 })();
