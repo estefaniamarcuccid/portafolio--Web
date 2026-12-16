@@ -58,6 +58,26 @@ footer{background:var(--br);color:#f6f5f3}
 footer .in{max-width:1280px;margin:0 auto;padding:36px 20px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:15px}
 footer a{color:#fff}
 @media (max-width:760px){.hero{grid-template-columns:1fr;padding-top:28px}.nav a{margin:0 16px 0 0}.bar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.bar button{white-space:nowrap;flex:none}}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.acts .q{margin-top:0}
+button.q{background:none;font:400 15px Jost,sans-serif;cursor:pointer}
+#pl{border:0;padding:0;max-width:min(1100px,94vw);width:100%;background:var(--bg);color:var(--ink);max-height:92vh}
+#pl::backdrop{background:rgba(20,16,15,.7)}
+#pl .in{padding:24px 24px 28px}
+#pl .hd{display:flex;justify-content:space-between;align-items:start;gap:16px;border-bottom:1px solid var(--br);padding-bottom:12px}
+#pl h2{font-size:clamp(26px,4vw,36px)}
+#pl .hd p{margin:4px 0 0;color:var(--mute);font-size:14px}
+#pl .x{background:none;border:0;font-size:30px;color:var(--br);cursor:pointer;width:48px;height:48px;line-height:1}
+.views{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:20px 0}
+.pv{margin:0;background:#fff;padding:10px;color:var(--br);display:flex;flex-direction:column}
+.pv svg{width:100%;height:240px;display:block}
+.pv text{fill:currentColor;stroke:none;font-family:Jost,sans-serif}
+.pv .cota{color:#9a8a84;stroke-width:.6}
+.pv .piso{stroke:#c9bfba}
+.pv figcaption{text-align:center;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-top:6px}
+.dims{display:flex;gap:28px;flex-wrap:wrap;margin:0;padding:0;list-style:none}
+.dims b{display:block;font-weight:500;color:var(--br);font-size:13px}
+#pl .nota{font-size:13px;color:var(--mute);margin:16px 0 0}
+@media (max-width:760px){.views{grid-template-columns:1fr}.pv svg{height:220px}#pl .in{padding:18px}}
 </style></head>
 <body>
 <header><a class="logo" href="./">Marcucci Atelier<small>Mobiliario de autor · aliado de Estefania Marcucci Arquitectura</small></a>
@@ -89,41 +109,43 @@ footer a{color:#fff}
 
 <footer><div class="in"><span>Marcucci Atelier · Floridablanca, Santander</span><span><a href="https://www.instagram.com/estefaniamarcucci.arq/">Instagram</a> · <a href="https://www.facebook.com/estefania.marcucci/">Facebook</a> · <a href="../">Estefania Marcucci Arquitectura</a></span></div></footer>
 
+<dialog id="pl" aria-labelledby="plt"><div class="in"><div class="hd"><div><h2 id="plt"></h2><p id="pls"></p></div><button class="x" aria-label="Cerrar">×</button></div><div class="views" id="plv"></div><ul class="dims" id="pld"></ul><p class="nota">Medidas de referencia en centímetros. Cada pieza se fabrica a la medida: ajustamos ancho, fondo y alto a tu espacio.</p><div class="acts" style="margin-top:18px"><a class="q" id="plq" target="_blank" rel="noopener">Cotizar esta pieza</a></div></div></dialog>
 <div id="lb" role="dialog" aria-modal="true" aria-label="Foto ampliada"><button class="x" aria-label="Cerrar">×</button><button class="p" aria-label="Anterior">‹</button><img alt=""><button class="n" aria-label="Siguiente">›</button><span></span></div>
 
+<script src="planos.js"></script>
 <script>
 const C=[["todo","Todo"],["poltronas","Poltronas"],["sillas","Sillas de comedor"],["comedor","Mesas de comedor"],["centro","Mesas de centro"],["espejos","Espejos"],["materas","Materas"]];
 const I=[
-{c:"poltronas",n:"Poltrona Terra",d:"Cuero color coñac y brazos envolventes.",p:"Apto Terra",f:"poltrona-1"},
-{c:"poltronas",n:"Poltrona Buganvilla",d:"Estructura en tejido de cuerda con cojines tapizados.",p:"Buganvilla",f:"poltrona-3"},
-{c:"poltronas",n:"Poltrona Montecarlo",d:"Silueta redonda tipo barril en tela marfil.",p:"Montecarlo (Silvia y Jack)",f:"poltrona-4"},
-{c:"poltronas",n:"Poltrona Ruitoque",d:"Formas curvas y tapizado blanco de textura suave.",p:"Terraza Ruitoque Gold",f:"poltrona-5"},
-{c:"poltronas",n:"Poltrona Santo Ángel",d:"Respaldo abrazado en tela beige y patas metálicas negras.",p:"Apto Santo Ángel",f:"poltrona-6"},
-{c:"sillas",n:"Silla Santo Ángel",d:"Tapizado en tela texturizada con brazos y patas negras.",p:"Apto Santo Ángel",f:"silla-1"},
-{c:"sillas",n:"Silla Montecarlo",d:"Respaldo curvo tapizado con patas negras.",p:"Montecarlo 302",f:"silla-2"},
-{c:"sillas",n:"Silla Buganvilla",d:"Marco en madera natural con asiento y respaldo tapizados.",p:"Buganvilla",f:"silla-3"},
-{c:"sillas",n:"Silla Palmar",d:"Concha tapizada en tono arena con patas finas.",p:"Palmar del Lago",f:"silla-4"},
-{c:"sillas",n:"Silla Terra",d:"Tapizado gris perla con brazos cómodos para comedor diario.",p:"Apto Terra",f:"silla-5"},
-{c:"sillas",n:"Silla Mediterráneo",d:"Respaldo de media luna en madera y tela clara.",p:"Edificio Mediterráneo",f:"silla-6"},
-{c:"comedor",n:"Mesa Palmar",d:"Mesa redonda con base central, para 6 a 8 puestos.",p:"Palmar del Lago",f:"mesa-comedor-1"},
-{c:"comedor",n:"Mesa Vento",d:"Cubierta orgánica con veta tipo mármol.",p:"Torre del Vento",f:"mesa-comedor-2"},
-{c:"comedor",n:"Mesa Mediterráneo",d:"Mesa ovalada en madera natural.",p:"Edificio Mediterráneo",f:"mesa-comedor-3"},
-{c:"comedor",n:"Mesa Santo Ángel",d:"Cubierta clara sobre base escultórica oscura.",p:"Apto Santo Ángel",f:"mesa-comedor-4"},
-{c:"comedor",n:"Mesa Montecarlo",d:"Mesa ovalada para 8 puestos con base en pedestal.",p:"Montecarlo (Silvia y Jack)",f:"mesa-comedor-5"},
-{c:"centro",n:"Mesa de centro Terra",d:"Madera de forma orgánica sobre base robusta.",p:"Apto Terra",f:"mesa-centro-1"},
-{c:"centro",n:"Mesas nido Buganvilla",d:"Par de mesas redondas a dos alturas.",p:"Buganvilla",f:"mesa-centro-2"},
-{c:"centro",n:"Mesa tambor Mediterráneo",d:"Cilindro bajo en madera natural.",p:"Edificio Mediterráneo",f:"mesa-centro-3"},
-{c:"centro",n:"Mesa de centro Montecarlo",d:"Cubierta cuadrada blanca sobre base de madera.",p:"Montecarlo (Silvia y Jack)",f:"mesa-centro-4"},
-{c:"centro",n:"Mesa de centro 302",d:"Cubierta clara de bordes suaves sobre base en madera.",p:"Montecarlo 302",f:"mesa-centro-5"},
-{c:"centro",n:"Mesa de centro Terra II",d:"Madera en tono miel de esquinas redondeadas.",p:"Apto Terra",f:"mesa-centro-6"},
-{c:"espejos",n:"Espejo Martina",d:"Espejo orgánico de piso con luz perimetral.",p:"Martina",f:"espejo-2",r:1},
-{c:"espejos",n:"Espejo ovalado María José",d:"Espejo alto en forma de cápsula con luz posterior.",p:"María José",f:"espejo-3",r:1},
-{c:"espejos",n:"Espejo redondo Caras",d:"Par de espejos circulares para baño o tocador.",p:"Caras",f:"espejo-4",r:1},
-{c:"espejos",n:"Espejo Miami",d:"Espejo redondo con marco en madera.",p:"Casa Miami",f:"espejo-5"},
-{c:"materas",n:"Matera Buganvilla",d:"Matera curva de piso para plantas grandes.",p:"Buganvilla",f:"matera-1"},
-{c:"materas",n:"Matera cáliz",d:"Matera negra en forma de copa.",p:"Buganvilla",f:"matera-2"},
-{c:"materas",n:"Materas Palmar",d:"Set de materas redondas en tonos piedra.",p:"Palmar del Lago",f:"matera-3"},
-{c:"materas",n:"Matera Reserva",d:"Matera alta de piso en tono oscuro.",p:"La Gran Reserva",f:"matera-4",r:1}
+{c:"poltronas",n:"Poltrona Terra",d:"Cuero color coñac y brazos envolventes.",p:"Apto Terra",f:"poltrona-1",m:{t:'poltrona',w:84,d:88,h:80,s:44,ha:62}},
+{c:"poltronas",n:"Poltrona Buganvilla",d:"Estructura en tejido de cuerda con cojines tapizados.",p:"Buganvilla",f:"poltrona-3",m:{t:'poltrona',w:74,d:78,h:76,s:42,ha:60}},
+{c:"poltronas",n:"Poltrona Montecarlo",d:"Silueta redonda tipo barril en tela marfil.",p:"Montecarlo (Silvia y Jack)",f:"poltrona-4",m:{t:'poltrona',w:76,d:76,h:74,s:44,ha:66,r:1}},
+{c:"poltronas",n:"Poltrona Ruitoque",d:"Formas curvas y tapizado blanco de textura suave.",p:"Terraza Ruitoque Gold",f:"poltrona-5",m:{t:'poltrona',w:90,d:88,h:78,s:42,ha:62}},
+{c:"poltronas",n:"Poltrona Santo Ángel",d:"Respaldo abrazado en tela beige y patas metálicas negras.",p:"Apto Santo Ángel",f:"poltrona-6",m:{t:'poltrona',w:70,d:72,h:78,s:45,ha:64}},
+{c:"sillas",n:"Silla Santo Ángel",d:"Tapizado en tela texturizada con brazos y patas negras.",p:"Apto Santo Ángel",f:"silla-1",m:{t:'silla',w:58,d:58,h:82,s:47,a:1}},
+{c:"sillas",n:"Silla Montecarlo",d:"Respaldo curvo tapizado con patas negras.",p:"Montecarlo 302",f:"silla-2",m:{t:'silla',w:56,d:58,h:80,s:47,a:1}},
+{c:"sillas",n:"Silla Buganvilla",d:"Marco en madera natural con asiento y respaldo tapizados.",p:"Buganvilla",f:"silla-3",m:{t:'silla',w:52,d:55,h:80,s:47}},
+{c:"sillas",n:"Silla Palmar",d:"Concha tapizada en tono arena con patas finas.",p:"Palmar del Lago",f:"silla-4",m:{t:'silla',w:56,d:58,h:80,s:47,a:1}},
+{c:"sillas",n:"Silla Terra",d:"Tapizado gris perla con brazos cómodos para comedor diario.",p:"Apto Terra",f:"silla-5",m:{t:'silla',w:58,d:58,h:84,s:47,a:1}},
+{c:"sillas",n:"Silla Mediterráneo",d:"Respaldo de media luna en madera y tela clara.",p:"Edificio Mediterráneo",f:"silla-6",m:{t:'silla',w:54,d:56,h:78,s:46,a:1}},
+{c:"comedor",n:"Mesa Palmar",d:"Mesa redonda con base central, para 6 a 8 puestos.",p:"Palmar del Lago",f:"mesa-comedor-1",m:{t:'mesa',w:140,d:140,h:75,f:'r',b:'p'}},
+{c:"comedor",n:"Mesa Vento",d:"Cubierta orgánica con veta tipo mármol.",p:"Torre del Vento",f:"mesa-comedor-2",m:{t:'mesa',w:220,d:110,h:75,f:'g',b:'l'}},
+{c:"comedor",n:"Mesa Mediterráneo",d:"Mesa ovalada en madera natural.",p:"Edificio Mediterráneo",f:"mesa-comedor-3",m:{t:'mesa',w:200,d:100,h:75,f:'o',b:'p'}},
+{c:"comedor",n:"Mesa Santo Ángel",d:"Cubierta clara sobre base escultórica oscura.",p:"Apto Santo Ángel",f:"mesa-comedor-4",m:{t:'mesa',w:130,d:130,h:75,f:'r',b:'p'}},
+{c:"comedor",n:"Mesa Montecarlo",d:"Mesa ovalada para 8 puestos con base en pedestal.",p:"Montecarlo (Silvia y Jack)",f:"mesa-comedor-5",m:{t:'mesa',w:240,d:110,h:75,f:'o',b:'p'}},
+{c:"centro",n:"Mesa de centro Terra",d:"Madera de forma orgánica sobre base robusta.",p:"Apto Terra",f:"mesa-centro-1",m:{t:'mesa',w:110,d:70,h:38,f:'g',b:'c'}},
+{c:"centro",n:"Mesas nido Buganvilla",d:"Par de mesas redondas a dos alturas.",p:"Buganvilla",f:"mesa-centro-2",m:{t:'nido',a:[60,40],b:[45,50]}},
+{c:"centro",n:"Mesa tambor Mediterráneo",d:"Cilindro bajo en madera natural.",p:"Edificio Mediterráneo",f:"mesa-centro-3",m:{t:'mesa',w:80,d:80,h:35,f:'r',b:'c'}},
+{c:"centro",n:"Mesa de centro Montecarlo",d:"Cubierta cuadrada blanca sobre base de madera.",p:"Montecarlo (Silvia y Jack)",f:"mesa-centro-4",m:{t:'mesa',w:90,d:90,h:38,f:'q',b:'c'}},
+{c:"centro",n:"Mesa de centro 302",d:"Cubierta clara de bordes suaves sobre base en madera.",p:"Montecarlo 302",f:"mesa-centro-5",m:{t:'mesa',w:100,d:60,h:38,f:'g',b:'c'}},
+{c:"centro",n:"Mesa de centro Terra II",d:"Madera en tono miel de esquinas redondeadas.",p:"Apto Terra",f:"mesa-centro-6",m:{t:'mesa',w:100,d:70,h:40,f:'q',b:'c'}},
+{c:"espejos",n:"Espejo Martina",d:"Espejo orgánico de piso con luz perimetral.",p:"Martina",f:"espejo-2",m:{t:'espejo',w:60,h:170,f:'g'},r:1},
+{c:"espejos",n:"Espejo ovalado María José",d:"Espejo alto en forma de cápsula con luz posterior.",p:"María José",f:"espejo-3",m:{t:'espejo',w:60,h:180,f:'o'},r:1},
+{c:"espejos",n:"Espejo redondo Caras",d:"Par de espejos circulares para baño o tocador.",p:"Caras",f:"espejo-4",m:{t:'espejo',w:80,h:80,f:'r'},r:1},
+{c:"espejos",n:"Espejo Miami",d:"Espejo redondo con marco en madera.",p:"Casa Miami",f:"espejo-5",m:{t:'espejo',w:90,h:90,f:'r'}},
+{c:"materas",n:"Matera Buganvilla",d:"Matera curva de piso para plantas grandes.",p:"Buganvilla",f:"matera-1",m:{t:'matera',w:50,h:60,f:'curva',bd:38}},
+{c:"materas",n:"Matera cáliz",d:"Matera negra en forma de copa.",p:"Buganvilla",f:"matera-2",m:{t:'matera',w:45,h:55,f:'copa',bd:30}},
+{c:"materas",n:"Materas Palmar",d:"Set de materas redondas en tonos piedra.",p:"Palmar del Lago",f:"matera-3",m:{t:'matera',w:40,h:45,f:'curva',bd:28}},
+{c:"materas",n:"Matera Reserva",d:"Matera alta de piso en tono oscuro.",p:"La Gran Reserva",f:"matera-4",m:{t:'matera',w:40,h:70,f:'cil',bd:32},r:1}
 ];
 const WA="https://wa.me/573112357727?text=";
 const bar=document.getElementById('bar'),grid=document.getElementById('grid');
@@ -131,7 +153,7 @@ let cur='todo',shown=[];
 const esc=s=>s.replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
 function render(){
   shown=I.filter(x=>cur==='todo'||x.c===cur);
-  grid.innerHTML=shown.map((x,i)=>`<article class="item"><button class="ph" data-i="${i}" aria-label="Ampliar ${esc(x.n)}"><img src="img/${x.f}.jpg" alt="${esc(x.n)} en el proyecto ${esc(x.p)}" loading="lazy">${x.r?'<span class="tag">Render</span>':''}</button><h3>${esc(x.n)}</h3><p>${esc(x.d)}</p><p class="src">Visto en: ${esc(x.p)}</p><a class="q" href="${WA+encodeURIComponent('Hola, quiero cotizar la pieza "'+x.n+'" de Marcucci Atelier')}" target="_blank" rel="noopener">Cotizar</a></article>`).join('');
+  grid.innerHTML=shown.map((x,i)=>`<article class="item"><button class="ph" data-i="${i}" aria-label="Ampliar ${esc(x.n)}"><img src="img/${x.f}.jpg" alt="${esc(x.n)} en el proyecto ${esc(x.p)}" loading="lazy">${x.r?'<span class="tag">Render</span>':''}</button><h3>${esc(x.n)}</h3><p>${esc(x.d)}</p><p class="src">Visto en: ${esc(x.p)}</p><div class="acts"><a class="q" href="${WA+encodeURIComponent('Hola, quiero cotizar la pieza "'+x.n+'" de Marcucci Atelier')}" target="_blank" rel="noopener">Cotizar</a><button class="q md" data-f="${x.f}">Ver medidas</button></div></article>`).join('');
   bar.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===cur));
 }
 bar.innerHTML=C.map(([k,l])=>`<button data-c="${k}">${l}<span>${k==='todo'?I.length:I.filter(x=>x.c===k).length}</span></button>`).join('');
@@ -147,5 +169,18 @@ lb.querySelector('.p').onclick=()=>{k=(k-1+shown.length)%shown.length;show();};
 lb.querySelector('.n').onclick=()=>{k=(k+1)%shown.length;show();};
 lb.addEventListener('click',e=>{if(e.target===lb)close();});
 document.addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')lb.querySelector('.p').click();if(e.key==='ArrowRight')lb.querySelector('.n').click();});
+
+const pl=document.getElementById('pl');let plFrom=null;
+function openPl(f,from){const x=I.find(y=>y.f===f);if(!x)return;plFrom=from||null;
+  document.getElementById('plt').textContent=x.n;document.getElementById('pls').textContent=x.d+' Visto en: '+x.p+'.';
+  document.getElementById('plv').innerHTML=Planos.dibujar(x.m).join('');
+  document.getElementById('pld').innerHTML=Planos.medidas(x.m).map(([k,v])=>`<li><b>${k}</b>${v}</li>`).join('');
+  document.getElementById('plq').href=WA+encodeURIComponent('Hola, quiero cotizar la pieza "'+x.n+'" de Marcucci Atelier');
+  history.replaceState(null,'','#m-'+x.f);if(!pl.open)pl.showModal();}
+pl.querySelector('.x').onclick=()=>pl.close();
+pl.addEventListener('click',e=>{if(e.target===pl)pl.close();});
+pl.addEventListener('close',()=>{history.replaceState(null,'',cur==='todo'?location.pathname:'#'+cur);plFrom&&plFrom.focus();});
+grid.addEventListener('click',e=>{const b=e.target.closest('.md');if(b)openPl(b.dataset.f,b);});
+if(location.hash.startsWith('#m-'))openPl(location.hash.slice(3));
 </script>
 </body></html>
