@@ -26,6 +26,9 @@ header{max-width:1280px;margin:0 auto;padding:28px 20px 0;display:flex;justify-c
 .bar button span{opacity:.7;font-size:13px;margin-left:4px}
 .grid{max-width:1280px;margin:0 auto;padding:28px 20px 56px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:32px 22px}
 .item{display:flex;flex-direction:column}
+.sec{grid-column:1/-1;display:flex;align-items:baseline;justify-content:space-between;gap:12px;font-size:clamp(28px,3.4vw,40px);margin:40px 0 -8px;padding-top:28px;border-top:1px solid var(--br)}
+.sec.first{margin-top:0;padding-top:0;border-top:0}
+.sec span{font:400 14px Jost,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
 .ph{aspect-ratio:4/5;background:var(--soft);overflow:hidden;position:relative;border:0;padding:0;cursor:zoom-in;width:100%}
 .ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
 .ph:hover img,.ph:focus-visible img{transform:scale(1.04)}
@@ -210,8 +213,9 @@ const bar=document.getElementById('bar'),grid=document.getElementById('grid');
 let cur='todo',shown=[];
 const esc=s=>s.replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
 function render(){
-  shown=I.filter(x=>cur==='todo'||x.c===cur);
-  grid.innerHTML=shown.map((x,i)=>`<article class="item"><button class="ph" data-i="${i}" aria-label="Ampliar ${esc(x.n)}"><img src="img/${x.f}.jpg?v=202612161737" alt="${esc(x.n)} en el proyecto ${esc(x.p)}" loading="lazy">${x.r?'<span class="tag">Render</span>':''}</button><h3>${esc(x.n)}</h3><p>${esc(x.d)}</p><p class="src">Visto en: ${esc(x.p)}</p><div class="acts"><a class="q" href="${WA+encodeURIComponent('Hola, quiero cotizar la pieza "'+x.n+'" de Marcucci Atelier')}" target="_blank" rel="noopener">Cotizar</a><button class="q md" data-f="${x.f}">Ver medidas</button></div></article>`).join('');
+  const ord=C.map(([k])=>k);shown=I.filter(x=>cur==='todo'||x.c===cur).sort((a,b)=>ord.indexOf(a.c)-ord.indexOf(b.c));
+  const lab=k=>(C.find(([c])=>c===k)||[,''])[1],num=k=>shown.filter(x=>x.c===k).length;
+  grid.innerHTML=shown.map((x,i)=>(i===0||shown[i-1].c!==x.c?`<h2 class="sec${i?'':' first'}" id="s-${x.c}">${lab(x.c)}<span>${num(x.c)} ${num(x.c)===1?'pieza':'piezas'}</span></h2>`:'')+`<article class="item"><button class="ph" data-i="${i}" aria-label="Ampliar ${esc(x.n)}"><img src="img/${x.f}.jpg?v=202612161737" alt="${esc(x.n)} en el proyecto ${esc(x.p)}" loading="lazy">${x.r?'<span class="tag">Render</span>':''}</button><h3>${esc(x.n)}</h3><p>${esc(x.d)}</p><p class="src">Visto en: ${esc(x.p)}</p><div class="acts"><a class="q" href="${WA+encodeURIComponent('Hola, quiero cotizar la pieza "'+x.n+'" de Marcucci Atelier')}" target="_blank" rel="noopener">Cotizar</a><button class="q md" data-f="${x.f}">Ver medidas</button></div></article>`).join('');
   bar.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===cur));
 }
 bar.innerHTML=C.map(([k,l])=>`<button data-c="${k}">${l}<span>${k==='todo'?I.length:I.filter(x=>x.c===k).length}</span></button>`).join('');
