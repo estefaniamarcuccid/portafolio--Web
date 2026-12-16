@@ -187,16 +187,20 @@ const MADERAS=[["Negro","#24211f"],["Natural","#b8885a"],["Taupe","#8a7b6e"]];
 const TELAS=[["Marsella",[["1700","img/telas/marsella-1700.jpg"],["1640","img/telas/marsella-1640.jpg"],["1310","img/telas/marsella-1310.jpg"],["1650","img/telas/marsella-1650.jpg"],["5930","img/telas/marsella-5930.jpg"],["9600","img/telas/marsella-9600.jpg"],["8000","img/telas/marsella-8000.jpg"],["7500","img/telas/marsella-7500.jpg"],["0020","img/telas/marsella-0020.jpg"],["0030","img/telas/marsella-0030.jpg"],["0070","img/telas/marsella-0070.jpg"]]],["Alpaca",[["Marfil","img/telas/alpaca-marfil.jpg"],["Arena","img/telas/alpaca-arena.jpg"],["Plata","img/telas/alpaca-plata.jpg"],["Taupe","img/telas/alpaca-taupe.jpg"],["Gris","img/telas/alpaca-gris.jpg"]]],["Hendrix",[["Crudo","img/telas/hendrix-crudo.jpg"],["Marfil","img/telas/hendrix-marfil.jpg"],["Beige","img/telas/hendrix-beige.jpg"],["Arena","img/telas/hendrix-arena.jpg"],["Taupe","img/telas/hendrix-taupe.jpg"],["Rosa","img/telas/hendrix-rosa.jpg"],["Zafiro","img/telas/hendrix-zafiro.jpg"],["Plata","img/telas/hendrix-plata.jpg"]]],["Cordillera",[["Crema","img/telas/cordillera-crema.jpg"],["Marfil","img/telas/cordillera-marfil.jpg"],["Trigo","img/telas/cordillera-trigo.jpg"],["Avellana","img/telas/cordillera-avellana.jpg"],["Marrón","img/telas/cordillera-marron.jpg"],["Rosa","img/telas/cordillera-rosa.jpg"],["Oliva","img/telas/cordillera-oliva.jpg"],["Azul","img/telas/cordillera-azul.jpg"],["Ceniza","img/telas/cordillera-ceniza.jpg"],["Gris","img/telas/cordillera-gris.jpg"],["Plata","img/telas/cordillera-plata.jpg"]]]];
 const CON_ACABADOS=["poltronas","sillas","comedor","centro"];
 const CON_TELA=["poltronas","sillas"];
+/* Piezas con espaldar en una tela y asiento en otra */
+const ESPALDAR=[["Marfil","img/telas/espaldar-1.jpg"],["Hueso","img/telas/espaldar-2.jpg"],["Perla","img/telas/espaldar-3.jpg"],["Cobre","img/telas/espaldar-4.jpg"],["Gris","img/telas/espaldar-5.jpg"],["Plomo","img/telas/espaldar-6.jpg"],["Grafito","img/telas/espaldar-7.jpg"]];
+const DOS_TELAS=["silla-7"];
 let sel={};
 function quoteText(x){let t='Hola, quiero cotizar la pieza "'+x.n+'" de Marcucci Atelier';
-  const a=[];if(sel.madera)a.push('madera '+sel.madera);if(sel.tela)a.push('tela '+sel.tela+(sel.color?' color '+sel.color:''));
-  return a.length?t+', en '+a.join(' y '):t;}
+  const a=[];if(sel.madera)a.push('madera '+sel.madera);if(sel.espaldar)a.push('espaldar color '+sel.espaldar);if(sel.tela)a.push((sel.espaldar||DOS_TELAS.includes(x.f)?'asiento en ':'')+'tela '+sel.tela+(sel.color?' color '+sel.color:''));
+  return a.length?t+', en '+(a.length>1?a.slice(0,-1).join(', ')+' y '+a[a.length-1]:a[0]):t;}
 function acabados(x){const el=document.getElementById('pla');sel={};
   if(!CON_ACABADOS.includes(x.c)){el.innerHTML='';return;}
   const grp=(k,t,ops,sw)=>`<div class="g" data-k="${k}"><b>${t}</b><div class="op">${ops.map(([n,v])=>`<button type="button" aria-pressed="false" data-v="${esc(n)}"><i style="${sw(v)}"></i>${esc(n)}</button>`).join('')}</div></div>`;
   const colores=l=>{const T=TELAS.find(z=>z[0]===l);return T?`<div class="g col" data-k="color"><b>Color de la tela ${esc(l)}</b><div class="op">${T[1].map(([n,v])=>`<button type="button" class="sw" aria-pressed="false" data-v="${esc(n)}" title="${esc(n)}"><i style="background-image:url('${v}')"></i>${esc(n)}</button>`).join('')}</div></div>`:'';};
   el.innerHTML=grp('madera','Color de madera o estructura',MADERAS,v=>'background:'+v)
-    +(CON_TELA.includes(x.c)?grp('tela','Tela',TELAS.map(([l,c])=>[l,c[0][1]]),v=>`background-image:url('${v}')`)+'<div id="plc"></div>':'');
+    +(DOS_TELAS.includes(x.f)?grp('espaldar','Tela del espaldar',ESPALDAR,v=>`background-image:url('${v}')`):'')
+    +(CON_TELA.includes(x.c)?grp('tela',DOS_TELAS.includes(x.f)?'Tela del asiento':'Tela',TELAS.map(([l,c])=>[l,c[0][1]]),v=>`background-image:url('${v}')`)+'<div id="plc"></div>':'');
   const upd=()=>document.getElementById('plq').href=WA+encodeURIComponent(quoteText(x));
   el.onclick=e=>{const b=e.target.closest('button');if(!b)return;const g=b.closest('.g'),k=g.dataset.k,on=b.getAttribute('aria-pressed')!=='true';
     g.querySelectorAll('button').forEach(o=>o.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed',String(on));sel[k]=on?b.dataset.v:null;
