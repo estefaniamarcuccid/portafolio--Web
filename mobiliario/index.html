@@ -83,6 +83,10 @@ button.q{background:none;font:400 15px Jost,sans-serif;cursor:pointer}
 .acab button{display:flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border:1px solid var(--soft);border-radius:999px;background:#fff;font:inherit;font-size:14px;color:var(--ink);cursor:pointer}
 .acab button i{width:22px;height:22px;border-radius:50%;background-size:cover;background-position:center;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
 .acab button[aria-pressed="true"]{border-color:var(--br);box-shadow:0 0 0 1px var(--br)}
+.acab .col .op{gap:8px}
+.acab button.sw{flex-direction:column;gap:4px;padding:6px;border-radius:10px;font-size:12px;min-width:64px}
+.acab button.sw i{width:44px;height:44px}
+#plc:empty{display:none}
 @media (max-width:760px){.views{grid-template-columns:1fr}.pv svg{height:220px}#pl .in{padding:18px}}
 .views.lv{display:block}
 .lam{margin:0;position:relative;background:#fff}.lam img{background:#fff}
@@ -178,21 +182,26 @@ const I=[
 {c:"materas",n:"Materas Palmar",d:"Set de materas redondas en tonos piedra.",p:"Palmar del Lago",f:"matera-3",m:{t:'matera',w:45,h:42,f:'curva',bd:28},v:{img:"vistas/matera-3.jpg",w:2360,h:806,b:[[182,145,783,706],[901,110,1461,698],[1587,133,2171,726]]}},
 ];
 const WA="https://wa.me/573112357727?text=";
-/* Acabados: colores de madera y telas. Para agregar las telas: ["Nombre","img/telas/archivo.jpg"] */
+/* Acabados: colores de madera y telas. TELAS: [línea, [[color, imagen], ...]] */
 const MADERAS=[["Negro","#24211f"],["Natural","#b8885a"],["Taupe","#8a7b6e"]];
-const TELAS=[];
+const TELAS=[["Marsella",[["1700","img/telas/marsella-1700.jpg"],["1640","img/telas/marsella-1640.jpg"],["1310","img/telas/marsella-1310.jpg"],["1650","img/telas/marsella-1650.jpg"],["5930","img/telas/marsella-5930.jpg"],["9600","img/telas/marsella-9600.jpg"],["8000","img/telas/marsella-8000.jpg"],["7500","img/telas/marsella-7500.jpg"],["0020","img/telas/marsella-0020.jpg"],["0030","img/telas/marsella-0030.jpg"],["0070","img/telas/marsella-0070.jpg"]]],["Alpaca",[["Marfil","img/telas/alpaca-marfil.jpg"],["Arena","img/telas/alpaca-arena.jpg"],["Plata","img/telas/alpaca-plata.jpg"],["Taupe","img/telas/alpaca-taupe.jpg"],["Gris","img/telas/alpaca-gris.jpg"]]],["Hendrix",[["Crudo","img/telas/hendrix-crudo.jpg"],["Marfil","img/telas/hendrix-marfil.jpg"],["Beige","img/telas/hendrix-beige.jpg"],["Arena","img/telas/hendrix-arena.jpg"],["Taupe","img/telas/hendrix-taupe.jpg"],["Rosa","img/telas/hendrix-rosa.jpg"],["Zafiro","img/telas/hendrix-zafiro.jpg"],["Plata","img/telas/hendrix-plata.jpg"]]],["Cordillera",[["Crema","img/telas/cordillera-crema.jpg"],["Marfil","img/telas/cordillera-marfil.jpg"],["Trigo","img/telas/cordillera-trigo.jpg"],["Avellana","img/telas/cordillera-avellana.jpg"],["Marrón","img/telas/cordillera-marron.jpg"],["Rosa","img/telas/cordillera-rosa.jpg"],["Oliva","img/telas/cordillera-oliva.jpg"],["Azul","img/telas/cordillera-azul.jpg"],["Ceniza","img/telas/cordillera-ceniza.jpg"],["Gris","img/telas/cordillera-gris.jpg"],["Plata","img/telas/cordillera-plata.jpg"]]]];
 const CON_ACABADOS=["poltronas","sillas","comedor","centro"];
+const CON_TELA=["poltronas","sillas"];
 let sel={};
 function quoteText(x){let t='Hola, quiero cotizar la pieza "'+x.n+'" de Marcucci Atelier';
-  const a=[];if(sel.madera)a.push('madera '+sel.madera);if(sel.tela)a.push('tela '+sel.tela);
+  const a=[];if(sel.madera)a.push('madera '+sel.madera);if(sel.tela)a.push('tela '+sel.tela+(sel.color?' color '+sel.color:''));
   return a.length?t+', en '+a.join(' y '):t;}
 function acabados(x){const el=document.getElementById('pla');sel={};
   if(!CON_ACABADOS.includes(x.c)){el.innerHTML='';return;}
-  const grp=(k,t,ops,sw)=>ops.length?`<div class="g" data-k="${k}"><b>${t}</b><div class="op">${ops.map(([n,v])=>`<button type="button" aria-pressed="false" data-v="${esc(n)}"><i style="${sw(v)}"></i>${esc(n)}</button>`).join('')}</div></div>`:'';
-  el.innerHTML=grp('madera','Color de madera o estructura',MADERAS,v=>'background:'+v)+grp('tela','Tela',TELAS,v=>`background-image:url('${v}')`);
+  const grp=(k,t,ops,sw)=>`<div class="g" data-k="${k}"><b>${t}</b><div class="op">${ops.map(([n,v])=>`<button type="button" aria-pressed="false" data-v="${esc(n)}"><i style="${sw(v)}"></i>${esc(n)}</button>`).join('')}</div></div>`;
+  const colores=l=>{const T=TELAS.find(z=>z[0]===l);return T?`<div class="g col" data-k="color"><b>Color de la tela ${esc(l)}</b><div class="op">${T[1].map(([n,v])=>`<button type="button" class="sw" aria-pressed="false" data-v="${esc(n)}" title="${esc(n)}"><i style="background-image:url('${v}')"></i>${esc(n)}</button>`).join('')}</div></div>`:'';};
+  el.innerHTML=grp('madera','Color de madera o estructura',MADERAS,v=>'background:'+v)
+    +(CON_TELA.includes(x.c)?grp('tela','Tela',TELAS.map(([l,c])=>[l,c[0][1]]),v=>`background-image:url('${v}')`)+'<div id="plc"></div>':'');
+  const upd=()=>document.getElementById('plq').href=WA+encodeURIComponent(quoteText(x));
   el.onclick=e=>{const b=e.target.closest('button');if(!b)return;const g=b.closest('.g'),k=g.dataset.k,on=b.getAttribute('aria-pressed')!=='true';
     g.querySelectorAll('button').forEach(o=>o.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed',String(on));sel[k]=on?b.dataset.v:null;
-    document.getElementById('plq').href=WA+encodeURIComponent(quoteText(x));};}
+    if(k==='tela'){sel.color=null;document.getElementById('plc').innerHTML=on?colores(b.dataset.v):'';}
+    upd();};}
 const bar=document.getElementById('bar'),grid=document.getElementById('grid');
 let cur='todo',shown=[];
 const esc=s=>s.replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
