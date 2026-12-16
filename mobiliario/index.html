@@ -132,7 +132,7 @@ button.q{background:none;font:400 15px Jost,sans-serif;cursor:pointer}
 <dialog id="pl" aria-labelledby="plt"><div class="in"><div class="hd"><div><h2 id="plt"></h2><p id="pls"></p></div><button class="x" aria-label="Cerrar">×</button></div><div class="views" id="plv"></div><ul class="dims" id="pld"></ul><p class="nota">Medidas de referencia en centímetros. Cada pieza se fabrica a la medida: ajustamos ancho, fondo y alto a tu espacio.</p><div class="acts" style="margin-top:18px"><a class="q" id="plq" target="_blank" rel="noopener">Cotizar esta pieza</a></div></div></dialog>
 <div id="lb" role="dialog" aria-modal="true" aria-label="Foto ampliada"><button class="x" aria-label="Cerrar">×</button><button class="p" aria-label="Anterior">‹</button><img alt=""><button class="n" aria-label="Siguiente">›</button><span></span></div>
 
-<script src="planos.js"></script>
+<script src="planos.js?v=202612161737"></script>
 <script>
 const C=[["todo","Todo"],["poltronas","Poltronas"],["sillas","Sillas de comedor"],["comedor","Comedores"],["centro","Mesas de centro"],["espejos","Espejos"],["materas","Materas"]];
 const I=[
@@ -176,7 +176,7 @@ let cur='todo',shown=[];
 const esc=s=>s.replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
 function render(){
   shown=I.filter(x=>cur==='todo'||x.c===cur);
-  grid.innerHTML=shown.map((x,i)=>`<article class="item"><button class="ph" data-i="${i}" aria-label="Ampliar ${esc(x.n)}"><img src="img/${x.f}.jpg" alt="${esc(x.n)} en el proyecto ${esc(x.p)}" loading="lazy">${x.r?'<span class="tag">Render</span>':''}</button><h3>${esc(x.n)}</h3><p>${esc(x.d)}</p><p class="src">Visto en: ${esc(x.p)}</p><div class="acts"><a class="q" href="${WA+encodeURIComponent('Hola, quiero cotizar la pieza "'+x.n+'" de Marcucci Atelier')}" target="_blank" rel="noopener">Cotizar</a><button class="q md" data-f="${x.f}">Ver medidas</button></div></article>`).join('');
+  grid.innerHTML=shown.map((x,i)=>`<article class="item"><button class="ph" data-i="${i}" aria-label="Ampliar ${esc(x.n)}"><img src="img/${x.f}.jpg?v=202612161737" alt="${esc(x.n)} en el proyecto ${esc(x.p)}" loading="lazy">${x.r?'<span class="tag">Render</span>':''}</button><h3>${esc(x.n)}</h3><p>${esc(x.d)}</p><p class="src">Visto en: ${esc(x.p)}</p><div class="acts"><a class="q" href="${WA+encodeURIComponent('Hola, quiero cotizar la pieza "'+x.n+'" de Marcucci Atelier')}" target="_blank" rel="noopener">Cotizar</a><button class="q md" data-f="${x.f}">Ver medidas</button></div></article>`).join('');
   bar.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===cur));
 }
 bar.innerHTML=C.map(([k,l])=>`<button data-c="${k}">${l}<span>${k==='todo'?I.length:I.filter(x=>x.c===k).length}</span></button>`).join('');

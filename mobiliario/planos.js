@@ -238,6 +238,6 @@
     const ly = R(Math.min(...B.map(q => q[1])) - 40);
     s += B.map((b, i) => `<text class="vl" x="${R((b[0] + b[2]) / 2)}" y="${ly}" text-anchor="middle">${lbl[i] || ''}</text>`).join('');
     const alt = 'Vistas ' + lbl.map(x => x.toLowerCase()).join(', ');
-    return `<figure class="lam"><img src="img/${v.img}" alt="${alt}" width="${v.w}" height="${v.h}" loading="lazy"><svg viewBox="0 0 ${v.w} ${v.h}" style="aspect-ratio:${v.w}/${v.h}" aria-hidden="true">${s}</svg><figcaption>Vistas ilustrativas generadas a partir de la pieza del proyecto. Medidas en centímetros.</figcaption></figure>`;
+    return `<figure class="lam"><img src="img/${v.img}?v=202612161737" alt="${alt}" width="${v.w}" height="${v.h}" loading="lazy"><svg viewBox="0 0 ${v.w} ${v.h}" style="aspect-ratio:${v.w}/${v.h}" aria-hidden="true">${s}</svg><figcaption>Vistas ilustrativas generadas a partir de la pieza del proyecto. Medidas en centímetros.</figcaption></figure>`;
   };
 })();
