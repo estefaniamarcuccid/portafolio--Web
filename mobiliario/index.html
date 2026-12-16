@@ -20,7 +20,6 @@ header{max-width:1280px;margin:0 auto;padding:28px 20px 0;display:flex;justify-c
 .hero h1{font-size:clamp(40px,6.5vw,72px)}
 .hero .kick{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:0 0 10px}
 .hero p{color:#6b5f5b;margin:14px 0 0;max-width:560px}
-.hf{margin:0;position:relative}.hf::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(30,22,20,.10),rgba(30,22,20,.42))}.hf>img:first-child{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}.hf .hl{position:absolute;z-index:1;left:50%;top:50%;transform:translate(-50%,-50%);width:min(46%,260px);height:auto;filter:drop-shadow(0 2px 10px rgba(0,0,0,.35))}
 .bar{position:sticky;top:0;z-index:2;background:var(--bg);max-width:1280px;margin:0 auto;padding:12px 20px 8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--br)}
 .bar button{font:400 15px Jost,sans-serif;background:none;border:1px solid transparent;color:var(--br);padding:10px 16px;border-radius:999px;cursor:pointer;min-height:44px}
 .bar button[aria-pressed=true]{background:var(--br);color:#fff}
@@ -87,15 +86,27 @@ button.q{background:none;font:400 15px Jost,sans-serif;cursor:pointer}
 .lam .vl{font-size:24px;letter-spacing:.14em;text-transform:uppercase;fill:#9a8a84}
 .lam figcaption{font-size:12.5px;color:var(--mute);padding:4px 12px 10px}
 @media (max-width:760px){.lam{overflow-x:auto}.lam img,.lam svg{width:760px;max-width:none}.lam svg{width:760px}}
+.cover{position:relative;display:grid;place-items:center;min-height:calc(100svh - 90px);margin-top:20px;overflow:hidden;background:#b7ada1}
+.cover .bg{position:absolute;inset:-8% 0;background:center/cover no-repeat url(../img/torre-del-vento-2.jpg);will-change:transform;animation:kz 2.4s cubic-bezier(.2,.7,.2,1) both}
+.cover::after{content:"";position:absolute;inset:0;background:rgba(110,96,86,.40)}
+.cover .lg{position:relative;z-index:1;text-align:center;color:#fff;padding:20px}
+.cover .lg small{color:#fff;display:block;font-size:13px;letter-spacing:.45em;text-transform:uppercase;font-weight:600;margin-bottom:18px;animation:up 1s .3s cubic-bezier(.2,.7,.2,1) both}
+.cover .lg img{width:min(80vw,620px);height:auto;display:block;margin:0 auto;animation:up 1.2s .5s cubic-bezier(.2,.7,.2,1) both;filter:drop-shadow(0 2px 14px rgba(0,0,0,.18))}
+.cover .down{position:absolute;z-index:1;bottom:22px;left:50%;transform:translateX(-50%);color:#fff;font-size:34px;text-decoration:none;animation:bob 2s infinite}
+@keyframes kz{from{transform:scale(1.18);opacity:0}to{transform:scale(1.04);opacity:1}}
+@keyframes up{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes bob{50%{transform:translate(-50%,8px)}}
+@media(prefers-reduced-motion:reduce){.cover .bg,.cover .lg *,.cover .down{animation:none}}
+.hero{grid-template-columns:1fr !important;max-width:900px}
 </style></head>
 <body>
 <header><a class="logo" href="./">Marcucci Atelier<small>Mobiliario de autor · aliado de Estefania Marcucci Arquitectura</small></a>
 <nav class="nav"><a href="../">Arquitectura</a><a href="../#proyectos">Proyectos</a><a href="./" aria-current="page">Mobiliario</a><a href="#contacto">Contacto</a></nav></header>
 
-<section class="hero">
+<section class="cover" aria-label="Marcucci Atelier"><i class="bg" role="img" aria-label="Sala y comedor del proyecto Torre del Vento"></i><div class="lg"><small>Mobiliario de autor</small><img src="img/logo-marcucci-atelier-blanco.png" alt="Marcucci Atelier" width="1107" height="709"></div><a class="down" href="#piezas" aria-label="Ver las piezas">⌄</a></section>
+<section class="hero" id="piezas">
 <div><p class="kick">Marcucci Atelier</p><h1>Mobiliario</h1>
 <p>Las piezas que diseñamos para nuestros mejores proyectos, ahora para tu casa. Poltronas, sillas y mesas de comedor, mesas de centro, espejos y materas, hechas a la medida por talleres de Santander, con las telas, maderas y acabados que elijas.</p></div>
-<figure class="hf"><img src="img/mesa-comedor-1.jpg" alt="Comedor redondo con sillas tapizadas del proyecto Palmar del Lago"><img class="hl" src="img/logo-marcucci-atelier-blanco.png" alt="Marcucci Atelier"></figure>
 </section>
 
 <div class="bar" role="group" aria-label="Filtrar por tipo de mueble" id="bar"></div>
