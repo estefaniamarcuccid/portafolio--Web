@@ -146,13 +146,14 @@ button.q{background:none;font:400 15px Jost,sans-serif;cursor:pointer}
 <dialog id="pl" aria-labelledby="plt"><div class="in"><div class="hd"><div><h2 id="plt"></h2><p id="pls"></p></div><button class="x" aria-label="Cerrar">×</button></div><div class="views" id="plv"></div><ul class="dims" id="pld"></ul><div class="acab" id="pla"></div><p class="nota">Medidas de referencia en centímetros. Cada pieza se fabrica a la medida: ajustamos ancho, fondo y alto a tu espacio.</p><div class="acts" style="margin-top:18px"><a class="q" id="plq" target="_blank" rel="noopener">Cotizar esta pieza</a></div></div></dialog>
 <div id="lb" role="dialog" aria-modal="true" aria-label="Foto ampliada"><button class="x" aria-label="Cerrar">×</button><button class="p" aria-label="Anterior">‹</button><img alt=""><button class="n" aria-label="Siguiente">›</button><span></span></div>
 
-<script src="planos.js?v=202612161737"></script>
+<script src="planos.js?v=202612162145"></script>
 <script>
 const C=[["todo","Todo"],["poltronas","Poltronas"],["sillas","Sillas de comedor"],["comedor","Comedores"],["centro","Mesas de centro"],["espejos","Espejos"],["materas","Materas"]];
 const I=[
 {c:"poltronas",n:"Poltrona Terra",d:"Cuero color coñac y brazos envolventes.",p:"Apto Terra",f:"poltrona-1",m:{t:'poltrona',w:84,d:88,h:80,s:44,ha:62},v:{img:"vistas/poltrona-1.jpg",w:2360,h:667,b:[[142,118,615,566],[672,110,1121,567],[1173,142,1634,570],[1709,127,2228,587]]}},
 {c:"poltronas",n:"Poltrona Buganvilla",d:"Estructura en tejido de cuerda con cojines tapizados.",p:"Buganvilla",f:"poltrona-3",m:{t:'poltrona',w:74,d:78,h:76,s:42,ha:60},v:{img:"vistas/poltrona-3.jpg",w:2360,h:715,b:[[148,117,599,605],[683,110,1099,605],[1196,117,1613,605],[1711,110,2226,635]]}},
 {c:"poltronas",n:"Poltrona Montecarlo",d:"Silueta redonda tipo barril en tela marfil.",p:"Montecarlo (Silvia y Jack)",f:"poltrona-4",m:{t:'poltrona',w:76,d:76,h:74,s:44,ha:66,r:1},v:{img:"vistas/poltrona-4.jpg",w:2360,h:654,b:[[159,123,616,567],[707,110,1131,571],[1221,117,1654,573],[1745,116,2203,574]]}},
+{c:"poltronas",n:"Poltrona Montecarlo 302",d:"Poltrona amplia en bouclé blanco, de brazos gruesos y base esculpida.",p:"Montecarlo 302",f:"poltrona-7",m:{t:'poltrona',w:92,d:88,h:74,s:42,ha:60},v:{img:"vistas/poltrona-7.jpg",w:2360,h:573,b:[[252,118,684,483],[758,110,1116,486],[1201,125,1595,486],[1662,113,2125,493]]}},
 {c:"poltronas",n:"Poltrona Ruitoque",d:"Formas curvas y tapizado blanco de textura suave.",p:"Terraza Ruitoque Gold",f:"poltrona-5",m:{t:'poltrona',w:90,d:88,h:78,s:42,ha:62},v:{img:"vistas/poltrona-5.jpg",w:2360,h:669,b:[[146,145,612,577],[668,110,1126,576],[1193,137,1637,578],[1695,132,2220,589]]}},
 {c:"poltronas",n:"Poltrona Santo Ángel",d:"Respaldo abrazado en tela beige y patas metálicas negras.",p:"Apto Santo Ángel",f:"poltrona-6",m:{t:'poltrona',w:70,d:72,h:78,s:45,ha:64},v:{img:"vistas/poltrona-6.jpg",w:2360,h:717,b:[[159,120,606,594],[680,110,1106,594],[1219,114,1639,594],[1723,116,2228,637]]}},
 {c:"sillas",n:"Silla Santo Ángel",d:"Tapizado en tela texturizada con brazos y patas negras.",p:"Apto Santo Ángel",f:"silla-1",m:{t:'silla',w:58,d:58,h:82,s:47,a:1},v:{img:"vistas/silla-1.jpg",w:2120,h:720,b:[[138,85,550,630],[631,88,1016,630],[1065,92,1461,636],[1525,85,1989,650]]}},
@@ -215,7 +216,7 @@ const esc=s=>s.replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&q
 function render(){
   const ord=C.map(([k])=>k);shown=I.filter(x=>cur==='todo'||x.c===cur).sort((a,b)=>ord.indexOf(a.c)-ord.indexOf(b.c));
   const lab=k=>(C.find(([c])=>c===k)||[,''])[1],num=k=>shown.filter(x=>x.c===k).length;
-  grid.innerHTML=shown.map((x,i)=>(i===0||shown[i-1].c!==x.c?`<h2 class="sec${i?'':' first'}" id="s-${x.c}">${lab(x.c)}<span>${num(x.c)} ${num(x.c)===1?'pieza':'piezas'}</span></h2>`:'')+`<article class="item"><button class="ph" data-i="${i}" aria-label="Ampliar ${esc(x.n)}"><img src="img/${x.f}.jpg?v=202612161737" alt="${esc(x.n)} en el proyecto ${esc(x.p)}" loading="lazy">${x.r?'<span class="tag">Render</span>':''}</button><h3>${esc(x.n)}</h3><p>${esc(x.d)}</p><p class="src">Visto en: ${esc(x.p)}</p><div class="acts"><a class="q" href="${WA+encodeURIComponent('Hola, quiero cotizar la pieza "'+x.n+'" de Marcucci Atelier')}" target="_blank" rel="noopener">Cotizar</a><button class="q md" data-f="${x.f}">Ver medidas</button></div></article>`).join('');
+  grid.innerHTML=shown.map((x,i)=>(i===0||shown[i-1].c!==x.c?`<h2 class="sec${i?'':' first'}" id="s-${x.c}">${lab(x.c)}<span>${num(x.c)} ${num(x.c)===1?'pieza':'piezas'}</span></h2>`:'')+`<article class="item"><button class="ph" data-i="${i}" aria-label="Ampliar ${esc(x.n)}"><img src="img/${x.f}.jpg?v=202612162145" alt="${esc(x.n)} en el proyecto ${esc(x.p)}" loading="lazy">${x.r?'<span class="tag">Render</span>':''}</button><h3>${esc(x.n)}</h3><p>${esc(x.d)}</p><p class="src">Visto en: ${esc(x.p)}</p><div class="acts"><a class="q" href="${WA+encodeURIComponent('Hola, quiero cotizar la pieza "'+x.n+'" de Marcucci Atelier')}" target="_blank" rel="noopener">Cotizar</a><button class="q md" data-f="${x.f}">Ver medidas</button></div></article>`).join('');
   bar.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===cur));
 }
 bar.innerHTML=C.map(([k,l])=>`<button data-c="${k}">${l}<span>${k==='todo'?I.length:I.filter(x=>x.c===k).length}</span></button>`).join('');
@@ -223,7 +224,7 @@ bar.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return
 const h=location.hash.slice(1);if(C.some(([k])=>k===h))cur=h;
 render();
 const lb=document.getElementById('lb'),li=lb.querySelector('img'),ls=lb.querySelector('span');let k=0,opener=null;
-function show(){const x=shown[k];li.src='img/'+x.f+'.jpg';li.alt=x.n;ls.textContent=x.n+' · '+x.p+(x.r?' (render)':'')+'  —  '+(k+1)+' / '+shown.length;}
+function show(){const x=shown[k];li.src='img/'+x.f+'.jpg?v=202612162145';li.alt=x.n;ls.textContent=x.n+' · '+x.p+(x.r?' (render)':'')+'  —  '+(k+1)+' / '+shown.length;}
 grid.addEventListener('click',e=>{const b=e.target.closest('.ph');if(!b)return;opener=b;k=+b.dataset.i;show();lb.classList.add('on');lb.querySelector('.x').focus();});
 function close(){lb.classList.remove('on');opener&&opener.focus();}
 lb.querySelector('.x').onclick=close;
